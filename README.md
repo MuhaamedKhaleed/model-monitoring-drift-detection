@@ -8,6 +8,10 @@ A small local CLI for comparing numeric reference/current CSV batches, extracted
 - Deterministic synthetic checks behave as statistics demand: a shifted batch returns statistic 1.0, p ~2.2e-59, `drift: true`; an identical-file sanity check returns statistic 0, p 1, `drift: false`.
 - 43 offline tests, 100% statement coverage, using real SciPy (no mocked drift decisions). Coverage is not drift-detection quality.
 
+![Iris batch comparison](docs/figures/drift-ks.png)
+
+The recorded fresh-clone run (`docs/real-iris-output.json`): per-feature two-sided KS p-values against the Bonferroni-corrected threshold 0.0125 (alpha 0.05 across four features). No feature is flagged and `drift` is false. This is covariate drift, not model accuracy.
+
 ## Quickstart (fresh clone, about 1 minute)
 
 Needs Python 3.11 or 3.12 (locked wheels have no 3.13+ build), internet for the first install/downloads, ~2 GB free RAM.
